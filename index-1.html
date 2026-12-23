@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Frame Studio</title>
+<meta name="claude:search" content="Four-page website for Prime Frame Studio, a Delhi NCR social media agency. The home page opens with a large logo that slices in two when tapped, revealing the headline. Pages: Home, Services, Work and Contact. Refined cream, black and gold look with light grid lines, gold corner brackets and kinetic typography, like the agency's reels. Also known as an agency landing page or portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: the agency's reel look as a site. Ink and cream scenes alternate, gold is the only accent, thin grid, gold corner brackets, big Anton word per scene. */
+:root{--ink:#110f0d;--ink2:#1a1714;--cream:#eeeae0;--gold:#b28f50;--goldL:#cfac6c;--card:#36302a;--gr:#645d52;--mute:#9a9283;--line:rgba(238,234,224,.14);--lineD:rgba(17,15,13,.16);
+--display:'Anton','Impact','Arial Narrow',sans-serif;--body:'Poppins','Segoe UI',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--body);font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--goldL);outline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em;text-wrap:balance}
+.wrap{width:min(1120px,100% - 44px);margin-inline:auto}
+.grid{background-image:linear-gradient(rgba(238,234,224,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(238,234,224,.045) 1px,transparent 1px);background-size:72px 72px}
+.on-cream .grid,.grid.d{background-image:linear-gradient(rgba(90,70,40,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(90,70,40,.07) 1px,transparent 1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:linear-gradient(var(--ink) 30%,rgba(17,15,13,0))}
+.nav-logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;font-size:15px;letter-spacing:.01em}
+.nav-logo em{font-style:normal;color:var(--goldL)}
+.mark{width:26px;height:26px;position:relative;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--goldL)}
+.mark::before{left:0;top:0;border-right:0;border-bottom:0}.mark::after{right:0;bottom:0;border-left:0;border-top:0}
+.nav-logo>span:last-child{display:none}
+.links{display:flex;gap:4px}
+.links a{position:relative;padding:8px 7px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .25s}
+.links a::after{content:"";position:absolute;left:7px;right:7px;bottom:2px;height:1px;background:var(--goldL);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover,.links a[aria-current="page"]{color:var(--cream)}
+.links a:hover::after,.links a[aria-current="page"]::after{transform:scaleX(1)}
+@media (min-width:560px){.nav-logo>span:last-child{display:inline}.links a{font-size:12px;padding:8px 14px}.links a::after{left:14px;right:14px}}
+#wipe{position:fixed;inset:0;z-index:60;background:var(--ink);opacity:0;pointer-events:none}
+#wipe::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--goldL);transform:scaleX(0);transform-origin:left}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+#flash{position:fixed;inset:0;z-index:55;background:var(--cream);opacity:0;pointer-events:none}
+.page[hidden]{display:none}
+</style>
+<header class="nav">
+  <a class="nav-logo" href="#home" id="navlogo" aria-label="Prime Frame Studio, home"><span class="mark"></span><span>primeframe <em>studio</em></span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<div id="wipe" aria-hidden="true"></div><div id="flash" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page" id="p-home">
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:96px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 42%,rgba(178,143,80,.14),transparent 70%)}
+.hero .grid{position:absolute;inset:0;mask-image:radial-gradient(75% 65% at 50% 50%,#000,transparent)}
+.stage{position:relative;display:grid;width:min(1120px,100% - 44px);justify-items:center;text-align:center}
+.stage>*{grid-area:1/1}
+.stage.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,1px)}}
+.pre{display:grid;justify-items:center;gap:30px;transition:opacity .4s,transform .6s}
+.cut .pre-txt{opacity:0;transform:translateY(16px);pointer-events:none}
+.logo-btn{position:relative;display:block;padding:10px 18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lg{display:block;position:relative;padding:28px 36px;font-family:var(--display);text-transform:uppercase;line-height:.88;color:var(--cream)}
+.lg .l1,.lg .l2{display:block;font-size:clamp(84px,24vw,230px);letter-spacing:.01em}
+.lg .l2{color:var(--gold)}
+.lg .l3{display:block;margin-top:16px;font-family:var(--body);font-weight:500;font-size:clamp(11px,2.2vw,18px);letter-spacing:.62em;color:var(--mute);padding-left:.62em}
+.lg .c{position:absolute;width:clamp(20px,4vw,38px);height:clamp(20px,4vw,38px);border:2px solid var(--goldL)}
+.lg .c1{left:0;top:0;border-right:0;border-bottom:0}.lg .c2{right:0;top:0;border-left:0;border-bottom:0}
+.lg .c3{left:0;bottom:0;border-right:0;border-top:0}.lg .c4{right:0;bottom:0;border-left:0;border-top:0}
+.logo-btn>.lg{visibility:hidden}
+.half{position:absolute;inset:10px 18px;pointer-events:none;transition:transform 1s cubic-bezier(.16,.9,.2,1) .1s,opacity .7s .4s}
+.half .lg{visibility:visible}
+.h1{clip-path:polygon(-2% -2%,102% -2%,102% 30%,-2% 70%)}
+.h2{clip-path:polygon(-2% 70%,102% 30%,102% 102%,-2% 102%)}
+.logo-btn:hover .h1{transform:translate(-1px,-2px)}.logo-btn:hover .h2{transform:translate(1px,2px)}
+.cut .h1{transform:translate(-8%,-60%) rotate(-4deg);opacity:0}
+.cut .h2{transform:translate(8%,60%) rotate(3deg);opacity:0}
+.blade{position:absolute;left:50%;top:50%;height:2px;background:linear-gradient(90deg,transparent,var(--cream) 15%,var(--goldL) 50%,var(--cream) 85%,transparent);box-shadow:0 0 18px 2px rgba(207,172,108,.7);opacity:0;pointer-events:none}
+.cut .blade{animation:blade .9s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes blade{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) scaleX(0)}25%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) scaleX(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) scaleX(1.04)}}
+.pre-txt{display:grid;justify-items:center;gap:14px;transition:opacity .4s,transform .5s}
+.pre-txt p{font-size:clamp(15px,2.2vw,19px);max-width:36ch;color:var(--cream)}
+.hint{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--goldL)}
+.hint::before,.hint::after{content:"";width:28px;height:1px;background:var(--goldL)}
+.hint i{width:7px;height:7px;border-radius:50%;background:var(--goldL);animation:dot 1.8s infinite}
+@keyframes dot{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.cut .hint i{animation:none}
+.post{display:grid;justify-items:center;gap:22px;visibility:hidden;pointer-events:none}
+.cut .post{visibility:visible;pointer-events:auto}
+.post .s1,.post .s3{font-weight:300;font-size:clamp(17px,3vw,28px);color:var(--mute)}
+.post .big{font-family:var(--display);text-transform:uppercase;font-size:clamp(90px,26vw,280px);line-height:.9;color:var(--gold)}
+.post .s1,.post .big,.post .s3,.post .sub,.post .ctas,.post .again{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .8s cubic-bezier(.16,.9,.2,1)}
+.cut .post .s1{opacity:1;transform:none;transition-delay:.5s}.cut .post .big{opacity:1;transform:none;transition-delay:.68s}.cut .post .s3{opacity:1;transform:none;transition-delay:.9s}
+.cut .post .sub{opacity:1;transform:none;transition-delay:1.1s}.cut .post .ctas{opacity:1;transform:none;transition-delay:1.25s}.cut .post .again{opacity:1;transform:none;transition-delay:1.45s}
+.post .sub{max-width:46ch;font-size:clamp(15px,2vw,18px);color:var(--cream)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:var(--ink);border:1px solid var(--gold);transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--goldL);border-color:var(--goldL)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(238,234,224,.35)}
+.btn.ghost:hover{border-color:var(--goldL);color:var(--goldL);background:transparent}
+.again{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line)}
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:16px 0}
+.track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.track span{font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.track span::after{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:clamp(64px,10vw,130px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--goldL);margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.sec h2{font-size:clamp(46px,8.5vw,108px)}
+.sec h2 em,.ph h1 em{font-style:normal;color:var(--gold)}
+.lead{max-width:50ch;margin-top:20px;color:var(--mute);font-size:clamp(15px,2vw,18px)}
+/* numbered list in reel style */
+.list{margin-top:48px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:8px 16px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s,background .35s}
+.row .n{font-family:var(--display);font-size:clamp(34px,5vw,52px);color:var(--gold);line-height:1}
+.row h3{font-size:clamp(28px,5vw,54px);transition:color .3s}
+.row p{grid-column:2;color:var(--mute);font-size:14px;max-width:54ch}
+.row .ar{grid-column:3;grid-row:1;color:var(--goldL);font-size:22px;transition:transform .3s}
+.row:hover{padding-left:12px}.row:hover h3{color:var(--goldL)}.row:hover .ar{transform:translateX(6px)}
+/* cream scenes */
+.cream{background:var(--cream);color:var(--ink)}
+.cream .eyebrow{color:var(--gold)}.cream .lead{color:var(--gr)}.cream h2 em{color:var(--gold)}
+.cream .grid{position:absolute;inset:0;pointer-events:none}
+.cream .wrap{position:relative}
+.brk{position:relative;padding:clamp(28px,5vw,56px)}
+.brk::before,.brk::after,.brk i::before,.brk i::after{content:"";position:absolute;width:34px;height:34px;border:2px solid var(--gold)}
+.brk::before{left:0;top:0;border-right:0;border-bottom:0}.brk::after{right:0;top:0;border-left:0;border-bottom:0}
+.brk i::before{left:0;bottom:0;border-right:0;border-top:0}.brk i::after{right:0;bottom:0;border-left:0;border-top:0}
+.steps{display:grid;gap:0;margin-top:44px;border-top:1px solid var(--lineD)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:26px 0;border-bottom:1px solid var(--lineD)}
+.step .n{font-family:var(--display);font-size:46px;color:var(--gold);line-height:1;grid-row:span 2}
+.step h3{font-size:clamp(30px,5vw,46px)}
+.step p{max-width:56ch;color:var(--gr);font-size:15px}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr);border-top:0;gap:0;border-left:1px solid var(--lineD)}.step{display:block;border:0;border-right:1px solid var(--lineD);padding:8px 30px 8px 30px}.step .n{display:block;margin-bottom:18px}}
+.end{text-align:center}
+.end h2{font-size:clamp(54px,11vw,150px)}
+.end p{margin:22px auto 34px;max-width:42ch;color:var(--mute)}
+.end .small{display:block;font-weight:300;font-size:clamp(17px,3vw,28px);color:var(--mute);margin-bottom:10px}
+</style>
+<section class="hero">
+  <div class="grid"></div>
+  <div class="stage" id="stage">
+    <div class="pre">
+      <button class="logo-btn" id="logo" aria-label="Prime Frame Studio logo. Tap to slice it in two.">
+        <span class="lg"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><span class="l1">Prime</span><span class="l2">Frame</span><span class="l3">STUDIO</span></span>
+        <span class="half h1" aria-hidden="true"><span class="lg"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><span class="l1">Prime</span><span class="l2">Frame</span><span class="l3">STUDIO</span></span></span>
+        <span class="half h2" aria-hidden="true"><span class="lg"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><span class="l1">Prime</span><span class="l2">Frame</span><span class="l3">STUDIO</span></span></span>
+        <span class="blade" id="blade"></span>
+      </button>
+      <div class="pre-txt">
+        <span class="hint"><i></i>Tap the logo to reveal</span>
+        <p>A social media agency in Delhi NCR. Reels, content and growth.</p>
+      </div>
+    </div>
+    <div class="post" id="post" aria-live="polite">
+      <span class="s1">We don't just bring views,</span>
+      <h1 class="big">Clients</h1>
+      <span class="s3">we bring clients and real enquiries.</span>
+      <p class="sub">Prime Frame Studio creates scroll-stopping reels and content that turn attention into conversations and enquiries.</p>
+      <div class="ctas"><a class="btn" href="#contact">Free profile audit</a><a class="btn ghost" href="#work">Our Work</a></div>
+      <button class="again" id="again" type="button">Reveal it again</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="sec"><div class="wrap">
+  <span class="eyebrow">What We Do</span>
+  <h2>What <em>You Get</em></h2>
+  <div class="list">
+    <a class="row" href="#services"><span class="n">01</span><h3>Reels</h3><span class="ar">&rarr;</span><p>Every reel starts with a strong hook. We handle the script, editing and subtitles to make people stop scrolling.</p></a>
+    <a class="row" href="#services"><span class="n">02</span><h3>Social media management</h3><span class="ar">&rarr;</span><p>We manage your content calendar, posts, captions and replies, so you can focus on running your business.</p></a>
+    <a class="row" href="#services"><span class="n">03</span><h3>Instagram growth</h3><span class="ar">&rarr;</span><p>We optimise your profile, bio and SEO so the right audience can discover your business.</p></a>
+    <a class="row" href="#services"><span class="n">04</span><h3>Hosts & Local Businesses</h3><span class="ar">&rarr;</span><p>For Airbnb hosts, cafés, salons and clinics. Make sure your great business gets noticed.</p></a>
+  </div>
+</div></section>
+
+<section class="sec cream"><div class="grid"></div><div class="wrap">
+  <span class="eyebrow">How It Works</span>
+  <h2>Three simple steps. <em>Clear results.</em></h2>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Audit</h3><p>We review your profile, competitors and audience. First, we understand your business; then we build the strategy.</p></div>
+    <div class="step"><span class="n">02</span><h3>Create</h3><p>Hook-first scripts, reels and creative assets, shaped around your brand identity and voice.</p></div>
+    <div class="step"><span class="n">03</span><h3>Track</h3><p>We track reach, saves, DMs and enquiries. We learn what works and build on it.</p></div>
+  </div>
+</div></section>
+
+<section class="sec end"><div class="grid d" style="position:absolute;inset:0;opacity:.6;mask-image:radial-gradient(60% 70% at 50% 50%,#000,transparent)"></div><div class="wrap" style="position:relative">
+  <span class="small">Our goal:</span>
+  <h2>Make <em>your</em> brand stand out.</h2>
+  <p>DM us "GROW" on Instagram or fill out the form. We will review your profile and recommend where to start.</p>
+  <a class="btn" href="#contact">Get Started</a>
+</div></section>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<div class="page" id="p-services" hidden>
+<style>
+.ph{position:relative;padding:150px 0 50px;overflow:hidden}
+.ph .grid{position:absolute;inset:0;mask-image:linear-gradient(#000,transparent 85%)}
+.ph .wrap{position:relative}
+.ph h1{font-size:clamp(62px,15vw,190px)}
+.ph p{max-width:50ch;margin-top:24px;font-size:clamp(15px,2vw,18px);color:var(--mute)}
+.svc-i{display:grid;gap:18px;padding:38px 0;border-bottom:1px solid var(--line)}
+.svc-i .top{display:flex;align-items:baseline;gap:18px}
+.svc-i .n{font-family:var(--display);font-size:clamp(30px,4vw,44px);color:var(--gold)}
+.svc-i h2{font-size:clamp(36px,6.5vw,76px);transition:color .3s}
+.svc-i:hover h2{color:var(--goldL)}
+.svc-i p{max-width:52ch;color:var(--mute);font-size:15px}
+.svc-i ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.svc-i li{padding:6px 14px;border:1px solid var(--line);font-size:12px;font-weight:400;letter-spacing:.05em;color:var(--cream)}
+@media (min-width:860px){.svc-i{grid-template-columns:1.15fr 1fr;align-items:start;gap:50px}}
+.who-g{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.who-g span{padding:10px 22px;border:1px solid var(--lineD);font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,3vw,30px);color:var(--ink)}
+</style>
+<section class="ph"><div class="grid"></div><div class="wrap"><span class="eyebrow">Services</span><h1>Your complete social media presence, <em>one team.</em></h1><p>Tell us what your business needs, and we will show you how we can help. Clear communication, focused work, no unnecessary noise.</p></div></section>
+<section class="wrap" style="padding-bottom:30px"><div style="border-top:1px solid var(--line)">
+  <div class="svc-i"><div class="top"><span class="n">01</span><h2>Reels & Video</h2></div><div><p>Short-form videos designed to capture attention in the first three seconds. From scripting to editing, everything is handled in one place.</p><ul><li>Hook-first scripts</li><li>Reel editing</li><li>Subtitles & Sound</li><li>Motion graphics</li></ul></div></div>
+  <div class="svc-i"><div class="top"><span class="n">02</span><h2>Social media management</h2></div><div><p>Content calendar, posting, captions aur comments. Page roz zinda rehta hai, aapko kuch sochna nahi padta.</p><ul><li>Monthly calendar</li><li>Captions aur hashtags</li><li>Posting</li><li>Community replies</li></ul></div></div>
+  <div class="svc-i"><div class="top"><span class="n">03</span><h2>Instagram Growth & SEO</h2></div><div><p>We optimise your profile to help the right people discover you through search and recommendations.</p><ul><li>Profile makeover</li><li>Bio & Highlights</li><li>Keywords aur SEO</li><li>Growth tracking</li></ul></div></div>
+  <div class="svc-i"><div class="top"><span class="n">04</span><h2>Creative Design & Branding</h2></div><div><p>Posters, carousels and reel covers with a consistent visual identity that makes your page feel like a recognisable brand.</p><ul><li>Post & Carousel Design</li><li>Reel covers</li><li>Brand Colours & Fonts</li><li>Logo lockups</li></ul></div></div>
+  <div class="svc-i"><div class="top"><span class="n">05</span><h2>Hosts & Local Businesses</h2></div><div><p>Content for Airbnb hosts, cafés, salons, clinics and shops, designed to encourage visits, enquiries and bookings.</p><ul><li>Property & Listing Reels</li><li>Photo direction</li><li>Local reach</li><li>Enquiry tracking</li></ul></div></div>
+</div></section>
+<section class="sec cream"><div class="grid"></div><div class="wrap"><span class="eyebrow">Who We Help</span><h2 style="font-size:clamp(42px,7.5vw,92px)">For businesses that do great work but <em>deserve to be seen.</em></h2>
+  <div class="who-g"><span>Airbnb hosts</span><span>Cafes</span><span>Salons</span><span>Clinics</span><span>Real estate</span><span>D2C brands</span><span>Coaches</span></div>
+  <div class="ctas" style="justify-content:flex-start;margin-top:40px"><a class="btn" href="#contact" style="background:var(--ink);border-color:var(--ink);color:var(--cream)">Let's Talk</a></div></div></section>
+</div>
+
+<!-- ============ WORK ============ -->
+<div class="page" id="p-work" hidden>
+<style>
+.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 40px;margin-top:20px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.reels>*{min-width:0}
+.reel{flex:0 0 min(250px,68vw);scroll-snap-align:center}
+.poster{position:relative;aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:18px;overflow:hidden;background:var(--bg);color:var(--fg);transition:transform .4s}
+.poster::after{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.22;pointer-events:none}
+.poster b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:48px;line-height:.92;display:block;text-wrap:balance;color:var(--hl)}
+.poster small{display:block;margin-top:14px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.poster .tag{position:absolute;left:22px;top:22px;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.poster .dur{position:absolute;right:22px;bottom:20px;font-size:11px;font-weight:500;opacity:.75}
+.poster .play{position:absolute;left:22px;bottom:21px;width:0;height:0;border-left:13px solid currentColor;border-block:8px solid transparent;opacity:.75}
+.reel:hover .poster{transform:translateY(-6px)}
+.reel h3{margin-top:16px;font-size:26px}
+.reel p{font-size:13px;color:var(--mute)}
+.p1{--bg:var(--cream);--fg:var(--ink);--hl:var(--gold)}.p2{--bg:var(--ink2);--fg:var(--cream);--hl:var(--goldL)}.p3{--bg:var(--card);--fg:var(--cream);--hl:var(--goldL)}.p4{--bg:var(--cream);--fg:var(--ink);--hl:var(--ink)}.p5{--bg:var(--ink2);--fg:var(--cream);--hl:var(--cream)}
+.reel .poster{border:1px solid var(--line)}
+.note{color:var(--mute);font-size:13px;letter-spacing:.04em}
+.goals{display:grid;margin-top:44px;border-top:1px solid var(--lineD)}
+.goal{padding:24px 0;border-bottom:1px solid var(--lineD)}
+.goal h3{font-size:44px;color:var(--gold)}.goal p{color:var(--gr);margin-top:6px;font-size:14px}
+@media (min-width:760px){.goals{grid-template-columns:repeat(4,1fr);border-top:0;border-left:1px solid var(--lineD)}.goal{border:0;border-right:1px solid var(--lineD);padding:8px 26px}}
+</style>
+<section class="ph"><div class="grid"></div><div class="wrap"><span class="eyebrow">Work</span><h1>Explore our work. <em>Then</em> decide.</h1><p>A selection of our studio's sample reels. Each showcases the kind of content format we can create for your brand.</p></div></section>
+<section>
+  <div class="wrap"><p class="note">Studio sample reels. Client case studies will be added here.</p></div>
+  <div class="reels" tabindex="0" aria-label="Sample reels, scroll sideways">
+    <article class="reel"><div class="poster p1"><span class="tag">Hook</span><div><b>Hurt?</b><small>Hot pan reel</small></div><span class="play"></span><span class="dur">0:17</span></div><h3>Hot pan</h3><p>A small accident becomes a memorable brand story.</p></article>
+    <article class="reel"><div class="poster p2"><span class="tag">Hook</span><div><b>One spot.</b><small>Stuck business</small></div><span class="play"></span><span class="dur">0:12</span></div><h3>One spot</h3><p>A business that is stuck in one place.</p></article>
+    <article class="reel"><div class="poster p3"><span class="tag">Hosts</span><div><b>Vacant?</b><small>Airbnb weekend</small></div><span class="play"></span><span class="dur">0:17</span></div><h3>Empty Weekend</h3><p>A promotional reel for Airbnb hosts.</p></article>
+    <article class="reel"><div class="poster p4"><span class="tag">Format</span><div><b>Guests</b><small>Guests, Not Just Views</small></div><span class="play"></span><span class="dur">0:17</span></div><h3>Guests, Not Just Views</h3><p>Kinetic typography in cream and gold.</p></article>
+    <article class="reel"><div class="poster p5"><span class="tag">Mascot</span><div><b>Us vs them</b><small>Cat mascot</small></div><span class="play"></span><span class="dur">0:09</span></div><h3>Cat mascot</h3><p>An original character with an original voice.</p></article>
+  </div>
+</section>
+<section class="sec cream"><div class="grid"></div><div class="wrap"><span class="eyebrow">What We Track</span><h2 style="font-size:clamp(42px,7.5vw,92px)">The Metrics That <em>Matter</em></h2>
+  <div class="goals"><div class="goal"><h3>Reach</h3><p>How many new people are discovering your brand.</p></div><div class="goal"><h3>Saves</h3><p>Which content people found valuable enough to save.</p></div><div class="goal"><h3>DMs</h3><p>How many people want to start a conversation.</p></div><div class="goal"><h3>Enquiries</h3><p>How many potential customers are moving towards a purchase.</p></div></div>
+  <div class="ctas" style="justify-content:flex-start;margin-top:44px"><a class="btn" href="#contact" style="background:var(--ink);border-color:var(--ink);color:var(--cream)">I Want Reels Like These</a></div></div></section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page" id="p-contact" hidden>
+<style>
+.ct{display:grid;gap:44px;padding-bottom:100px}
+@media (min-width:900px){.ct{grid-template-columns:1.1fr .9fr;gap:80px}}
+.form{display:grid;gap:20px;align-content:start}
+.fld{display:grid;gap:8px}
+.fld label{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.fld input,.fld select,.fld textarea{width:100%;padding:15px 16px;font:inherit;font-weight:300;font-size:16px;color:var(--cream);background:var(--ink2);border:1px solid var(--line);border-radius:0;transition:border-color .25s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--goldL)}
+.fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--goldL) 50%),linear-gradient(135deg,var(--goldL) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.side{display:grid;gap:0;align-content:start;border-top:1px solid var(--line)}
+.card{padding:28px 0;border-bottom:1px solid var(--line)}
+.card h3{font-size:32px;color:var(--goldL);margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.handle{display:inline-block;font-family:var(--display);font-size:clamp(32px,5.5vw,50px);text-transform:uppercase;border-bottom:1px solid var(--goldL);line-height:1.2;margin-top:10px;transition:color .3s}
+.handle:hover{color:var(--goldL)}
+.out{padding:24px;background:var(--cream);color:var(--ink);display:grid;gap:14px}
+.out[hidden]{display:none}
+.out pre{white-space:pre-wrap;word-break:break-word;font:400 15px/1.65 var(--body)}
+.out .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.out .btn{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.out .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ok{font-size:13px;font-weight:500;color:var(--gold)}
+</style>
+<section class="ph"><div class="grid"></div><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's <em>get started.</em></h1><p>Fill out the form, copy your message and send it to us on Instagram. We will review your profile and get back to you.</p></div></section>
+<div class="wrap ct">
+  <form class="form" id="cform" novalidate>
+    <div class="fld"><label for="f-name">Your Name</label><input id="f-name" autocomplete="name" placeholder="Rohan" required></div>
+    <div class="fld"><label for="f-biz">Business or Brand</label><input id="f-biz" placeholder="Cafe, Airbnb, salon..."></div>
+    <div class="fld"><label for="f-need">What Do You Need?</label><select id="f-need"><option>Reels & Video</option><option>Social media management</option><option>Instagram Growth & SEO</option><option>Creative Design & Branding</option><option>Free profile audit</option></select></div>
+    <div class="fld"><label for="f-ig">Instagram Handle</label><input id="f-ig" placeholder="@yourbrand"></div>
+    <div class="fld"><label for="f-msg">Anything Else You'd Like Us to Know?</label><textarea id="f-msg" rows="3" placeholder="Tell us about your goals, budget or questions"></textarea></div>
+    <button class="btn" type="submit" style="justify-self:start">Create Message</button>
+    <div class="out" id="out" hidden><pre id="out-t"></pre><div class="row2"><button class="btn" type="button" id="copy">Copy Message</button><a class="btn alt" href="https://www.instagram.com/primeframe.studio/" target="_blank" rel="noopener">Open Instagram</a><span class="ok" id="ok" role="status"></span></div></div>
+  </form>
+  <aside class="side">
+    <div class="card"><h3>Instagram</h3><p>The fastest way to reach us is on Instagram. Send us a DM or "GROW" likho.</p><a class="handle" href="https://www.instagram.com/primeframe.studio/" target="_blank" rel="noopener">@primeframe.studio</a></div>
+    <div class="card"><h3>Location</h3><p>Based in Delhi NCR. We work with businesses across India, entirely online.</p></div>
+    <div class="card"><h3>What Happens Next</h3><p>1. We review your profile.<br>2. We send you a short action plan.<br>3. You decide how you'd like to proceed.</p></div>
+  </aside>
+</div>
+</div>
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:30px 0 42px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--mute);font-size:12px;letter-spacing:.08em"><span>primeframe studio, Delhi NCR</span><span>Social media that makes people stop scrolling.</span></div></footer>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)};
+var words=['Reels','Content','Growth','Hooks','Scripts','Edits','Reach','Brand'],t='';
+for(var k=0;k<2;k++)words.forEach(function(w){t+='<span>'+w+'</span>'});
+$('#track').innerHTML=t+t;
+/* gold specks on slice */
+var cv=$('#fx'),cx=cv.getContext('2d'),DPR=Math.min(2,window.devicePixelRatio||1),parts=[],run=false;
+function rs(){cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);
+  for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.98;p.life-=.016;if(p.life<=0){parts.splice(i,1);continue}
+    cx.globalAlpha=Math.min(1,p.life);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
+  cx.globalAlpha=1;if(parts.length)requestAnimationFrame(loop);else run=false}
+function burst(x1,y1,x2,y2,n){if(RM)return;for(var i=0;i<n;i++){var u=Math.random(),a=Math.random()*Math.PI*2,s=.6+Math.random()*3;
+  parts.push({x:x1+(x2-x1)*u,y:y1+(y2-y1)*u,vx:Math.cos(a)*s,vy:Math.sin(a)*s-.6,life:.8+Math.random()*.7,r:.8+Math.random()*1.8,c:i%3?'#cfac6c':'#eeeae0'})}
+  if(!run){run=true;requestAnimationFrame(loop)}}
+/* slice */
+var stage=$('#stage'),logo=$('#logo'),blade=$('#blade'),flash=$('#flash');
+function slice(){
+  if(stage.classList.contains('cut'))return;
+  var r=logo.getBoundingClientRect(),w=r.width,h=r.height;
+  var ang=Math.atan2(-.4*h,w);
+  blade.style.width=Math.hypot(w,.4*h)*1.25+'px';blade.style.setProperty('--a',ang+'rad');
+  burst(r.left,r.top+.7*h,r.right,r.top+.3*h,46);
+  try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  if(!RM){flash.animate([{opacity:.5},{opacity:0}],{duration:380,easing:'ease-out'});stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')}
+  stage.classList.add('cut');
+}
+function unslice(){stage.classList.remove('cut','shake')}
+logo.addEventListener('click',slice);
+$('#again').addEventListener('click',function(){unslice();scrollTo({top:0})});
+/* router */
+var pages=['home','services','work','contact'],cur=null,busy=false,wipe=$('#wipe');
+function setPage(n){pages.forEach(function(p){$('#p-'+p).hidden=p!==n});
+  document.querySelectorAll('.links a').forEach(function(a){if(a.getAttribute('href')==='#'+n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  cur=n;scrollTo(0,0);document.title=(n==='home'?'Prime Frame Studio':n.charAt(0).toUpperCase()+n.slice(1)+' | Prime Frame Studio')}
+function route(){var n=(location.hash||'#home').slice(1);if(pages.indexOf(n)<0)n='home';
+  if(n===cur)return;
+  if(cur===null||RM||busy){setPage(n);return}
+  busy=true;var line=wipe.animate?1:0;
+  var a=wipe.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-in',fill:'forwards'});
+  a.onfinish=function(){setPage(n);var b=wipe.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});b.onfinish=function(){busy=false;wipe.getAnimations().forEach(function(x){x.cancel()})}}}
+addEventListener('hashchange',route);route();
+$('#navlogo').addEventListener('click',function(){if(cur==='home'){scrollTo({top:0});unslice();setTimeout(slice,350)}});
+/* contact */
+var form=$('#cform'),out=$('#out'),outT=$('#out-t'),ok=$('#ok');
+form.addEventListener('submit',function(e){e.preventDefault();
+  var n=$('#f-name').value.trim(),b=$('#f-biz').value.trim(),ig=$('#f-ig').value.trim(),m=$('#f-msg').value.trim();
+  if(!n){$('#f-name').focus();$('#f-name').placeholder='Please enter your name';return}
+  outT.textContent='Hi Prime Frame Studio, main '+n+(b?' ('+b+')':'')+'. I need '+$('#f-need').value+'.'+(ig?' Mera Instagram: '+ig+'.':'')+(m?' '+m:'')+' GROW';
+  out.hidden=false;ok.textContent='';out.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})});
+$('#copy').addEventListener('click',function(){
+  var txt=outT.textContent;
+  function done(s){ok.textContent=s}
+  try{navigator.clipboard.writeText(txt).then(function(){done('Message copied. Paste it into your Instagram DM.')},function(){sel()})}catch(x){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(outT);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Text selected. Copy it now.')}});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
